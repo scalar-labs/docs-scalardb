@@ -2559,11 +2559,11 @@ BranchTransaction branch = transactionManager.startBranch("<TRANSACTION_ID>");
 
 :::
 
-ブランチが属するグローバルトランザクションの ID を取得するには、次のように `getId()` を使用します:
+ブランチが属するグローバルトランザクションの ID を取得するには、次のように `getGlobalTransactionId()` を使用します:
 
 ```java
 // Get the ID of the global transaction that this branch belongs to.
-String transactionId = branch.getId();
+String transactionId = branch.getGlobalTransactionId();
 ```
 
 ##### 属性を指定してブランチを開始する
@@ -2615,7 +2615,7 @@ branch.end(BranchTransaction.Status.FAILURE);
 
 ブランチを終了するときは、次の点に注意してください:
 
-- ブランチを実行するプロセスは、成功パスと失敗パスの両方で、ブランチをちょうど1回終了する必要があります。トランザクションの結果も制御するプロセスも例外ではありません。コミットまたはロールバックは、同じ `GlobalTransactionManager` インスタンスが開始したブランチにのみ反映されるためです。
+- ブランチを開始したプロセスは、成功パスと失敗パスの両方で、ブランチを終了する必要があります。トランザクションの結果も制御するプロセスも例外ではありません。トランザクションをコミットまたはロールバックしても、ブランチは終了しないためです。
 - `BranchTransaction.Status.SUCCESS` は、すでに終了したブランチを拒否し、ブランチから取得したすべての `Scanner` オブジェクトがクローズされていることを要求します。そうでない場合、ブランチの終了は `IllegalStateException` をスローします。
 - `BranchTransaction.Status.FAILURE` は、`catch` 句から呼び出せるよう寛容です。すでに終了したブランチを終了しても何もしません。また、開いている `Scanner` オブジェクトも許可されます。
 - ブランチから取得したすべての `Scanner` オブジェクトを、ブランチを終了する前にクローズしてください。ブランチを終了した後にクローズしないでください。try-with-resources 文を使用する場合、`Scanner` オブジェクトはブロックが終了したときにのみクローズされるため、ブランチはその後に終了する必要があります。開いたままの `Scanner` オブジェクトは、トランザクションがロールバックされるときにクローズされます。
@@ -2638,7 +2638,7 @@ globalTransaction.commit();
 
 すべてのブランチが `BranchTransaction.Status.SUCCESS` で終了した後にのみ、グローバルトランザクションをコミットしてください。ブランチが `BranchTransaction.Status.FAILURE` で終了した場合は、代わりにトランザクションをロールバックしてください。
 
-ScalarDB はこのルールの違反を検出しません。ブランチが `BranchTransaction.Status.FAILURE` で終了した後にコミットしてもエラーは発生しません。また、ブランチがまだ作業中の状態でコミットすると、そのブランチの部分的な作業がコミットされる可能性があります。コミットはそれまでにステージングされた書き込みで進行し、後から到着した操作はすでに進行中のコミットを停止させることなく拒否されます。
+ScalarDB はこのルールの違反を検出しません。ブランチが `BranchTransaction.Status.FAILURE` で終了した後にコミットしてもエラーは発生しません。また、ブランチがまだ作業中の状態でコミットすると、そのブランチの部分的な作業がコミットされる可能性があります。
 
 :::
 
