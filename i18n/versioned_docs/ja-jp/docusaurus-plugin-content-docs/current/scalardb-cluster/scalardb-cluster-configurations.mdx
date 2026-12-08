@@ -205,6 +205,18 @@ Consensus Commit トランザクションマネージャーでは、次のパフ
 - **説明:** 暗黙的な事前読み取りが並列で実行されるかどうか。
 - **デフォルト値:** `true`
 
+##### `parallel_batch_get.enabled`
+
+- **フィールド:** `scalar.db.consensus_commit.parallel_batch_get.enabled`
+- **説明:** Batch 操作内の連続する `Get` 操作が並列で実行されるかどうか。セカンダリインデックスを使用する `Get` 操作は並列では実行されません。
+- **デフォルト値:** `true`
+
+##### `parallel_batch_get.max_concurrency_per_batch`
+
+- **フィールド:** `scalar.db.consensus_commit.parallel_batch_get.max_concurrency_per_batch`
+- **説明:** 単一の Batch 操作内の `Get` 操作を並列で実行するスレッドの最大数。この数値には、Batch 操作を実行するスレッドが含まれます。それ以外のスレッドには、並列実行のためのスレッドが使用されます。並列実行のためのスレッドの数は `scalar.db.consensus_commit.parallel_executor_count` で指定します。
+- **デフォルト値:** `16`
+
 ##### `one_phase_commit.enabled`
 
 - **フィールド:** `scalar.db.consensus_commit.one_phase_commit.enabled`
