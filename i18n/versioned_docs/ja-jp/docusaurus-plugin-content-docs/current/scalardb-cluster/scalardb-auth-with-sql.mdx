@@ -260,7 +260,7 @@ OidcJwtAccessTokenHolder.executeWithToken(jwtAccessToken, () -> {
 
 #### プリミティブインターフェースを使用したトランザクションの場合
 
-トランザクションマネージャーの `begin()` または `beginReadOnly()` メソッドに属性を渡します。トランザクション内のすべての操作は、指定されたユーザーとして認証されます。
+`DistributedTransactionManager` の `begin()` または `beginReadOnly()` メソッドに属性を渡します。トランザクション内のすべての操作は、指定されたユーザーとして認証されます。
 
 ```java
 import com.scalar.db.cluster.client.AuthOperationAttributes;
@@ -271,6 +271,32 @@ attributes.put(AuthOperationAttributes.USERPASS_USERNAME, "user1");
 attributes.put(AuthOperationAttributes.USERPASS_PASSWORD, "password1");
 
 DistributedTransaction transaction = manager.begin(attributes);
+```
+
+#### プリミティブインターフェースを使用したグローバルトランザクションの場合
+
+[Microservice Transaction API](./api-guide.mdx#microservice-transaction-api) では、グローバルトランザクションのクレデンシャルと各ブランチのクレデンシャルを別々に指定します。`GlobalTransactionManager` の次のメソッドに属性を渡します:
+
+- **`begin()` または `beginReadOnly()`:** 指定したクレデンシャルは、グローバルトランザクションの開始、コミット、およびロールバックに使用されます。同じプロセスが開始するブランチであっても、ブランチ内の操作には使用されません。
+- **`beginBranch()`:** 指定したクレデンシャルは、そのブランチ内の操作に使用されます。各操作に必要な権限は、このクレデンシャルに対してチェックされます。
+
+これらのメソッドに auth 属性を渡さない場合は、代わりにデフォルトのクレデンシャルが使用されます。デフォルトのクレデンシャルとは、クレデンシャルホルダーによって現在のスレッドに設定されたクレデンシャル、またはそれが設定されていない場合は、クライアント設定プロパティに設定されたクレデンシャルです。デフォルトのクレデンシャルが設定されている場合、auth 属性を渡さないこと自体は、エラーとして扱われません。たとえば、`begin()` メソッドには auth 属性を渡し、`beginBranch()` メソッドには渡さなかった場合、ブランチ内の操作は、`begin()` メソッドで指定したユーザーの権限ではなく、デフォルトのクレデンシャルの権限で実行されます。
+
+次の例では、グローバルトランザクションとブランチに同じクレデンシャルを指定しています:
+
+```java
+import com.scalar.db.cluster.client.AuthOperationAttributes;
+
+Map<String, String> attributes = new HashMap<>();
+attributes.put(AuthOperationAttributes.TYPE, "userpass");
+attributes.put(AuthOperationAttributes.USERPASS_USERNAME, "user1");
+attributes.put(AuthOperationAttributes.USERPASS_PASSWORD, "password1");
+
+// The credentials are used to begin, commit, and roll back the global transaction.
+GlobalTransaction globalTransaction = transactionManager.begin(attributes);
+
+// The credentials are used for the operations in the branch.
+BranchTransaction branch = transactionManager.beginBranch(globalTransaction.getId(), attributes);
 ```
 
 #### SQL インターフェースを使用したトランザクションの場合
