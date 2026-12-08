@@ -206,6 +206,18 @@ The following performance-related configurations are available for the Consensus
 - **Description:** Whether or not implicit pre-read is executed in parallel.
 - **Default value:** `true`
 
+#### `parallel_batch_get.enabled`
+
+- **Field:** `scalar.db.consensus_commit.parallel_batch_get.enabled`
+- **Description:** Whether or not consecutive `Get` operations in a Batch operation are executed in parallel. `Get` operations that use a secondary index are not executed in parallel.
+- **Default value:** `true`
+
+#### `parallel_batch_get.max_concurrency_per_batch`
+
+- **Field:** `scalar.db.consensus_commit.parallel_batch_get.max_concurrency_per_batch`
+- **Description:** Maximum number of threads that execute the `Get` operations in a single Batch operation in parallel. This number includes the thread that executes the Batch operation. The other threads come from the threads for parallel execution, whose number is specified by `scalar.db.consensus_commit.parallel_executor_count`.
+- **Default value:** `16`
+
 #### `one_phase_commit.enabled`
 
 - **Field:** `scalar.db.consensus_commit.one_phase_commit.enabled`
