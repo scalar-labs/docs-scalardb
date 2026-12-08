@@ -256,7 +256,7 @@ You can pass the auth attributes in the places described in the following sectio
 
 #### For a transaction by using the primitive interface
 
-Pass the attributes to the `begin()` or `beginReadOnly()` method on the transaction manager. All operations in the transaction authenticate as the specified user.
+Pass the attributes to the `begin()` or `beginReadOnly()` method on `DistributedTransactionManager`. All operations in the transaction authenticate as the specified user.
 
 ```java
 import com.scalar.db.cluster.client.AuthOperationAttributes;
@@ -267,6 +267,32 @@ attributes.put(AuthOperationAttributes.USERPASS_USERNAME, "user1");
 attributes.put(AuthOperationAttributes.USERPASS_PASSWORD, "password1");
 
 DistributedTransaction transaction = manager.begin(attributes);
+```
+
+#### For a global transaction by using the primitive interface
+
+In the [Microservice Transaction API](./api-guide.mdx#microservice-transaction-api), you specify the credentials for a global transaction and the credentials for each branch separately. Pass the attributes to the following methods on `GlobalTransactionManager`:
+
+- **`begin()` or `beginReadOnly()`:** The specified credentials are used to begin, commit, and roll back the global transaction. They are not used for the operations in a branch, even if the same process begins the branch.
+- **`beginBranch()`:** The specified credentials are used for the operations in that branch. The privileges that each operation requires are checked against these credentials.
+
+If you don't pass the auth attributes to one of these methods, the default credentials are used instead: the credentials set for the current thread by a credential holder or, if no such credentials are set, the credentials set in the client configuration properties. Omitting the auth attributes is not treated as an error if default credentials are set. For example, if you pass the auth attributes to the `begin()` method but not to the `beginBranch()` method, the operations in the branch are executed with the privileges of the default credentials, not the privileges of the user that you specified in the `begin()` method.
+
+The following example specifies the same credentials for the global transaction and a branch:
+
+```java
+import com.scalar.db.cluster.client.AuthOperationAttributes;
+
+Map<String, String> attributes = new HashMap<>();
+attributes.put(AuthOperationAttributes.TYPE, "userpass");
+attributes.put(AuthOperationAttributes.USERPASS_USERNAME, "user1");
+attributes.put(AuthOperationAttributes.USERPASS_PASSWORD, "password1");
+
+// The credentials are used to begin, commit, and roll back the global transaction.
+GlobalTransaction globalTransaction = transactionManager.begin(attributes);
+
+// The credentials are used for the operations in the branch.
+BranchTransaction branch = transactionManager.beginBranch(globalTransaction.getId(), attributes);
 ```
 
 #### For a transaction by using the SQL interface
