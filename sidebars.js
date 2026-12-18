@@ -87,7 +87,7 @@ const sidebars = {
       items: [
         {
           type: 'category',
-          label: 'Try Using the ScalarDB Core Library to Run Transactions',
+          label: 'Try Using the ScalarDB Core Library to Run ACID Transactions',
           collapsible: true,
           link: {
             type: 'doc',
@@ -108,7 +108,7 @@ const sidebars = {
         },
         {
           type: 'category',
-          label: 'Try Using ScalarDB Cluster to Run Transactions',
+          label: 'Try Using ScalarDB Cluster to Run ACID Transactions',
           collapsible: true,
           link: {
             type: 'doc',
@@ -171,6 +171,11 @@ const sidebars = {
           ],
         },
         {
+          type: 'doc',
+          id: 'scalardb-saga/getting-started-with-scalardb-saga',
+          label: 'Try Using ScalarDB Saga to Run Saga Transactions [NEW]',
+        },
+        {
           type: 'category',
           label: 'Try Using ScalarDB Analytics to Run Analytical Queries',
           collapsible: true,
@@ -204,11 +209,11 @@ const sidebars = {
       items: [
         {
           type: 'category',
-          label: 'Run Transactions',
+          label: 'Run ACID Transactions',
           collapsible: true,
           link: {
             type: 'doc',
-            id: 'develop-run-transactions-overview',
+            id: 'develop-run-acid-transactions-overview',
           },
           items: [
             {
@@ -624,6 +629,44 @@ const sidebars = {
                     label: 'ScalarDB MCP Server Tools Reference',
                     },
                   ],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Run Saga Transactions',
+          collapsible: true,
+          link: {
+            type: 'doc',
+            id: 'develop-run-saga-transactions-overview',
+          },
+          items: [
+            {
+              type: 'doc',
+              id: 'scalardb-saga/model-your-workflow',
+              label: 'Model Your Workflow [NEW]',
+            },
+            {
+                type: 'doc',
+                id: 'scalardb-saga/run-saga-transactions',
+                label: 'Run Saga Transactions [NEW]',
+            },
+            {
+              type: 'category',
+              label: 'Reference',
+              collapsible: true,
+              items: [
+                {
+                type: 'doc',
+                id: 'scalardb-saga/configurations',
+                label: 'ScalarDB Saga Configurations [NEW]',
+                },
+                {
+                  type: 'doc',
+                  id: 'scalardb-saga/rest-api',
+                  label: 'ScalarDB Saga REST API [NEW]',
                 },
               ],
             },
@@ -1072,6 +1115,11 @@ const sidebars = {
               "type": "doc",
               "id": "scalardb-cluster/scalardb-remote-replication-status-codes",
               "label": "Remote Replication",
+            },
+            {
+              type: 'doc',
+              id: 'scalardb-saga/scalardb-saga-status-codes',
+              label: 'ScalarDB Saga [NEW]',
             },
             {
               "type": "doc",
