@@ -636,7 +636,7 @@ const sidebars = {
         },
         {
           type: 'category',
-          label: 'Run Saga Transactions [NEW]',
+          label: 'Run Saga Transactions',
           collapsible: true,
           link: {
             type: 'doc',
