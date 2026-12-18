@@ -171,6 +171,11 @@ const sidebars = {
           ],
         },
         {
+          type: 'doc',
+          id: 'scalardb-saga/getting-started-with-scalardb-saga',
+          label: 'Try Using ScalarDB Saga to Run Saga Transactions',
+        },
+        {
           type: 'category',
           label: 'Try Using ScalarDB Analytics to Run Analytical Queries',
           collapsible: true,
@@ -631,6 +636,44 @@ const sidebars = {
         },
         {
           type: 'category',
+          label: 'Run Saga Transactions',
+          collapsible: true,
+          link: {
+            type: 'doc',
+            id: 'develop-run-saga-transactions-overview',
+          },
+          items: [
+            {
+              type: 'doc',
+              id: 'scalardb-saga/model-your-workflow',
+              label: 'Model Your Workflow',
+            },
+            {
+                type: 'doc',
+                id: 'scalardb-saga/run-saga-transactions',
+                label: 'Run Saga Transactions',
+            },
+            {
+              type: 'category',
+              label: 'Reference',
+              collapsible: true,
+              items: [
+                {
+                type: 'doc',
+                id: 'scalardb-saga/configurations',
+                label: 'ScalarDB Saga Configurations',
+                },
+                {
+                  type: 'doc',
+                  id: 'scalardb-saga/rest-api',
+                  label: 'ScalarDB Saga REST API',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          type: 'category',
           label: 'Run Analytical Queries',
           collapsible: true,
           link: {
@@ -1072,6 +1115,11 @@ const sidebars = {
               "type": "doc",
               "id": "scalardb-cluster/scalardb-remote-replication-status-codes",
               "label": "Remote Replication",
+            },
+            {
+              type: 'doc',
+              id: 'scalardb-saga/scalardb-saga-status-codes',
+              label: 'ScalarDB Saga',
             },
             {
               "type": "doc",
