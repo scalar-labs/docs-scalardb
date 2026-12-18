@@ -26,16 +26,16 @@ const recentFeatures = [
       // To add a label, use the format ['label1', 'label2'].
       {
         cell: 0, // First cell
+        links: ['scalardb-cluster/deploy-scalardb-cluster'],
+        labels: ['ScalarDB Cluster をデプロイ [NEW]']
+      },
+      {
+        cell: 1, // Second cell
         links: ['scalardb-cluster/api-guide/#microservice-transaction-api'],
         labels: ['Microservice Transaction API']
       },
       {
-        cell: 1, // Second cell
-        links: ['scalardb-samples/microservice-transaction-sample-with-cluster/'],
-        labels: ['Microservice Transaction API を使用してマイクロサービストランザクションをサポートするアプリケーションを作成']
-      },
-      {
-        cell: 2, // First cell
+        cell: 2, // Third cell
         links: ['scalardb-cluster/control-access-via-oidc-based-jwt-tokens'],
         labels: ['OIDC ベースの JWT アクセストークンを用いてユーザーアクセスを制御']
       }

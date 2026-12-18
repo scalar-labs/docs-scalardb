@@ -31,13 +31,13 @@ const recentFeatures = [
       },
       {
         cell: 1, // Second cell
-        links: ['scalardb-cluster/api-guide/#microservice-transaction-api'],
-        labels: ['Microservice Transaction API']
+        links: ['scalardb-cluster/deploy-scalardb-cluster'],
+        labels: ['Deploy ScalarDB Cluster [NEW]']
       },
       {
-        cell: 2, // Third cell
-        links: ['scalardb-samples/microservice-transaction-sample-with-cluster/'],
-        labels: ['Run Microservice Transactions Samples Through Cluster']
+        cell: 2, // Second Thirdcell
+        links: ['scalardb-cluster/api-guide/#microservice-transaction-api'],
+        labels: ['Microservice Transaction API']
       }
     ]
   }
