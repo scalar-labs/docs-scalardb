@@ -1,0 +1,51 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
+
+**カスタム値ファイルの作成**で作成したカスタム値ファイル `scalardb-cluster.yaml` を使用して、Web コンソールの Helm を通じて ScalarDB Cluster のデプロイメントをデプロイ、アップグレード、またはアンインストールします。
+
+<Tabs groupId="operations" queryString>
+  <TabItem value="deploy" label="デプロイ" default>
+    1. **Helm** タブを選択し、**Create** ドロップダウンをクリックして、**Helm Release** を選択します。
+
+        ![Helm デプロイ 1](../images/openshift/openshift-helm-deploy-1.png)
+
+    1. 検索ボックスに `scalardb` を入力し、**ScalarDB Cluster Helm Chart provided by Scalar Labs** をクリックします。
+
+        ![Helm デプロイ 2](../images/openshift/openshift-helm-deploy-2.png)
+
+    1. **Create** ボタンをクリックします。
+
+        ![Helm デプロイ 3](../images/openshift/openshift-helm-deploy-3.png)
+
+    1. **Release name** テキストボックスに Helm リリース名を入力し、**Chart version** ドロップダウンでデプロイしたいチャートバージョンを選択して、**Configure via** フィールドで **YAML view** ラジオボタンを選択します。
+
+        ![Helm デプロイ 4](../images/openshift/openshift-helm-deploy-4.png)
+
+    1. テキストボックスに前のステップで作成したカスタム値を入力します。
+
+        ![Helm デプロイ 5](../images/openshift/openshift-helm-deploy-5.png)
+
+    1. **Create** ボタンをクリックします。
+
+        ![Helm デプロイ 6](../images/openshift/openshift-helm-deploy-6.png)
+  </TabItem>
+  <TabItem value="upgrade" label="アップグレード">
+    1. **Helm** タブを選択し、リリースの **vertical ellipsis** ボタンをクリックして、**Upgrade** を選択します。
+
+        ![Helm アップグレード 1](../images/openshift/openshift-helm-upgrade-1.png)
+
+    1. バージョンをアップグレードする場合は **Chart version** ドロップダウンでチャートのバージョンを変更し、設定をアップグレードする場合はテキストボックスで設定を変更します。
+
+        ![Helm アップグレード 2](../images/openshift/openshift-helm-upgrade-2.png)
+
+    1. `Upgrade` ボタンをクリックします。
+
+        ![Helm アップグレード 3](../images/openshift/openshift-helm-upgrade-3.png)
+  </TabItem>
+  <TabItem value="uninstall" label="アンインストール">
+    1. **Helm** タブを選択し、リリースの **vertical ellipsis** ボタンをクリックして、**Delete Helm Release** を選択します。
+
+        ![Helm アンインストール 1](../images/openshift/openshift-helm-uninstall-1.png)
+  </TabItem>
+</Tabs>

@@ -1,0 +1,22 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
+
+使用したいエディションと価格モデルに基づいて、`scalardbCluster.image.repository` にコンテナイメージ設定を行います。以下のいずれかのエディションを選択して、この設定例を確認してください。
+
+<Tabs groupId="editions" queryString>
+  <TabItem value="standard" label="Standard" default>
+    <CodeBlock language="yaml">
+{`scalardbCluster:
+  image:
+    repository: "ghcr.io/scalar-labs/scalardb-cluster-node-${props.pricingModel}-standard"`}
+    </CodeBlock>
+  </TabItem>
+  <TabItem value="premium" label="Premium">
+    <CodeBlock language="yaml">
+{`scalardbCluster:
+  image:
+    repository: "ghcr.io/scalar-labs/scalardb-cluster-node-${props.pricingModel}-premium"`}
+    </CodeBlock>
+  </TabItem>
+</Tabs>

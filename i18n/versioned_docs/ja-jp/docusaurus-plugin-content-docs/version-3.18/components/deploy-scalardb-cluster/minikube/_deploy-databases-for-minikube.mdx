@@ -1,0 +1,28 @@
+minikube 環境でテスト用に Kubernetes クラスターにデプロイされた PostgreSQL コンテナを使用できます。PostgreSQL Pod を以下の手順でデプロイできます：
+
+1. Bitnami Helm Chart リポジトリを追加します。
+
+    ```console
+    helm repo add bitnami https://charts.bitnami.com/bitnami
+    ```
+
+1. Helm Chart リポジトリを最新の状態に更新します。
+
+    ```console
+    helm repo update bitnami
+    ```
+
+1. 山括弧内の内容を説明に従って置き換えて、`helm install` コマンドを使用して PostgreSQL Pod をデプロイします。
+
+    ```console
+    helm install postgresql-scalardb-cluster bitnami/postgresql \
+      --set auth.postgresPassword=postgres \
+      --set primary.persistence.enabled=false \
+      -n <KUBERNETES_NAMESPACE>
+    ```
+
+    :::note
+
+    テスト用に他のデータベースも使用できます。ScalarDB Cluster がサポートするバックエンドデータベースは[要件](../requirements#データベース-1)ページで確認できます。
+
+    :::
