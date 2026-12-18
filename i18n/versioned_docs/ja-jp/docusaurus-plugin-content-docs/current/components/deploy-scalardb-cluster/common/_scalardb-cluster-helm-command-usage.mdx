@@ -1,0 +1,12 @@
+import HelmCommandUsagePrerequisites from '../../_helm-command-usage-prerequisites.mdx';
+import HelmCommandUsageDeployUpgradeUninstall from '../../_helm-command-usage-deploy-upgrade-uninstall.mdx';
+
+**カスタム値ファイルの作成**で作成したカスタム値ファイル <code>{props.helmChartName}.yaml</code> を使用して、`helm` コマンドで {props.productName} のデプロイメントをデプロイ、アップグレード、またはアンインストールします。
+
+<h4>前提条件</h4>
+
+<HelmCommandUsagePrerequisites helmRepoName={props.helmRepoName} helmRepoUrl={props.helmRepoUrl} productName={props.productName} helmChartName={props.helmChartName} />
+
+<h4>デプロイ、アップグレード、またはアンインストール</h4>
+
+<HelmCommandUsageDeployUpgradeUninstall helmRepoName={props.helmRepoName} namespacePlaceHolder={props.namespacePlaceHolder} productName={props.productName} helmChartName={props.helmChartName} />

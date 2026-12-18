@@ -1,0 +1,52 @@
+import SetContainerImageConfigurationsForOpenShift from './_set-container-image-configurations-for-openshift.mdx';
+import SetMembershipConfigurations from '../common/_set-membership-configurations.mdx';
+import SetLicenseConfigurations from '../common/_set-license-configurations.mdx';
+import SetDatabaseConfigurations from '../common/_set-database-configurations.mdx';
+import SetServiceConfigurations from '../common/_set-service-configurations.mdx';
+import SetSecretNameConfigurations from '../common/_set-secret-name-configurations.mdx';
+import SetOptionalConfigurations from '../common/_set-optional-configurations.mdx';
+import ExampleCustomValues from '../common/_example-custom-values.mdx';
+
+ご自身の環境と前のステップでの決定に基づいて、カスタム値ファイル `scalardb-cluster.yaml` を作成します。
+
+<h4>必須設定を行う</h4>
+
+1. コンテナイメージ設定を行います。
+
+    <SetContainerImageConfigurationsForOpenShift />
+
+1. メンバーシップ設定を行います。
+
+    <SetMembershipConfigurations />
+
+1. ライセンス設定を行います。
+
+    <SetLicenseConfigurations />
+
+1. データベース設定を行います。
+
+    **バックエンドデータベースをデプロイする** で選択したバックエンドデータベースに基づいて、`scalardbCluster.scalardbClusterNodeProperties` にデータベース設定を行います。以下のいずれかのデータベースを選択して、これらの設定例を確認してください。また、山括弧内の内容を説明に従って置き換えてください。
+
+    <SetDatabaseConfigurations />
+
+    :::note
+
+    後のステップで Kubernetes シークレットを作成し、`scalardbCluster.secretName` 設定を行う必要があります。
+
+    :::
+
+1. サービス設定を行います。
+
+    <SetServiceConfigurations k8sDistroName="OpenShift" />
+
+1. シークレット名設定を行います。
+
+    <SetSecretNameConfigurations />
+
+<h4>オプション設定を行う</h4>
+
+<SetOptionalConfigurations />
+
+<h4>設定例</h4>
+
+<ExampleCustomValues imageRepository="registry.connect.redhat.com/scalar-labs/scalardb-cluster-node-ubi-byol-premium" />

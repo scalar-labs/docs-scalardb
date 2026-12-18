@@ -1,0 +1,25 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+ScalarDB Cluster の接続性に基づいて、`scalardbCluster.service.type` を設定する必要があります。以下のいずれかの接続タイプを選択して、この設定例を確認してください。
+
+<Tabs groupId="connectivity" queryString>
+  <TabItem value="external-k8s" label={`${props.k8sDistroName} クラスター外からのアクセス`} default>
+  アプリケーションが {props.k8sDistroName} クラスター外から ScalarDB Cluster にアクセスする場合は、`scalardbCluster.service.type` を `LoadBalancer` に設定します。
+
+  ```yaml
+  scalardbCluster:
+    service:
+      type: "LoadBalancer"
+  ```
+  </TabItem>
+  <TabItem value="internal-k8s" label={`${props.k8sDistroName} クラスター内からのアクセス`}>
+  アプリケーションが {props.k8sDistroName} クラスター内から ScalarDB Cluster にアクセスする場合は、`scalardbCluster.service.type` を `ClusterIP` に設定します。
+
+  ```yaml
+  scalardbCluster:
+    service:
+      type: "ClusterIP"
+  ```
+  </TabItem>
+</Tabs>
