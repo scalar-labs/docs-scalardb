@@ -139,6 +139,9 @@ const config = {
     // The following versions have Japanese docs, so the language dropdown should be displayed only when visitors are reading these versions of docs.
     allowedLanguageDropdownVersions: ["current", "latest", "3.18", "3.17", "3.16", "3.15"],
 
+    // Javadoc links to artifacts whose names start with this prefix get their `<X.Y.Z>` placeholder filled in from `className`. Use only lowercase letters, numbers, and hyphens, because the prefix is matched as part of a regular expression.
+    javadocArtifactPrefix: 'scalardb',
+
     // These pre-written queries are used in the Google AI Mode feature. Update these queries as needed when new features are added or when you want to highlight specific features in the Google AI Mode. For more information, see /src/components/GoogleAIModeSearch/index.js.
     prewrittenQueries: [
       'What is ScalarDB and how does it work?',
