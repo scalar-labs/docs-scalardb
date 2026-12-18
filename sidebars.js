@@ -1947,28 +1947,8 @@ const sidebars = {
               items: [
                 {
                   type: 'doc',
-                  id: 'helm-charts/getting-started-scalar-helm-charts',
-                  label: 'Scalar Helm Charts をはじめよう',
-                },
-                {
-                  type: 'doc',
-                  id: 'helm-charts/getting-started-scalardb-cluster-tls',
-                  label: 'Helm Chart を使用した TLS 対応 ScalarDB Cluster',
-                },
-                {
-                  type: 'doc',
-                  id: 'helm-charts/getting-started-scalardb-cluster-tls-cert-manager',
-                  label: 'cert-manager と Helm Chart を使用した TLS 対応 ScalarDB Cluster',
-                },
-                {
-                  type: 'doc',
                   id: 'helm-charts/getting-started-monitoring',
                   label: 'Helm Chart を使用した監視用 Prometheus Operator',
-                },
-                {
-                  type: 'doc',
-                  id: 'helm-charts/getting-started-logging',
-                  label: 'Helm Chart を使用したログ記録用 Loki スタック',
                 },
               ],
             },
@@ -2026,11 +2006,6 @@ const sidebars = {
                   id: 'scalar-kubernetes/CreateBastionServer',
                   label: '踏み台サーバーを作成',
                 },
-                {
-                  type: 'doc',
-                  id: 'helm-charts/how-to-deploy-scalardb-cluster',
-                  label: 'Helm Chart を使用して ScalarDB Cluster をデプロイ',
-                },
               ],
             },
             {
@@ -2072,11 +2047,6 @@ const sidebars = {
                   type: 'doc',
                   id: 'helm-charts/mount-files-or-volumes-on-scalar-pods',
                   label: 'ScalarDB ポッドにファイルまたはボリュームをマウント',
-                },
-                {
-                  type: 'doc',
-                  id: 'helm-charts/use-secret-for-credentials',
-                  label: 'シークレットリソースを使用',
                 },
               ],
             },
