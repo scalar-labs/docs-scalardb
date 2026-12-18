@@ -87,7 +87,7 @@ const sidebars = {
       items: [
         {
           type: 'category',
-          label: 'Try Using the ScalarDB Core Library to Run Transactions',
+          label: 'Try Using the ScalarDB Core Library to Run ACID Transactions',
           collapsible: true,
           link: {
             type: 'doc',
@@ -108,7 +108,7 @@ const sidebars = {
         },
         {
           type: 'category',
-          label: 'Try Using ScalarDB Cluster to Run Transactions',
+          label: 'Try Using ScalarDB Cluster to Run ACID Transactions',
           collapsible: true,
           link: {
             type: 'doc',
@@ -209,11 +209,11 @@ const sidebars = {
       items: [
         {
           type: 'category',
-          label: 'Run Transactions',
+          label: 'Run ACID Transactions',
           collapsible: true,
           link: {
             type: 'doc',
-            id: 'develop-run-transactions-overview',
+            id: 'develop-run-acid-transactions-overview',
           },
           items: [
             {
