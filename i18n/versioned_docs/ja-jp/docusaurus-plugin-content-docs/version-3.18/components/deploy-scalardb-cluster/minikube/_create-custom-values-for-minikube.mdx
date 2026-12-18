@@ -1,0 +1,62 @@
+import SetContainerImageConfigurations from '../common/_set-container-image-configurations.mdx';
+import SetMembershipConfigurations from '../common/_set-membership-configurations.mdx';
+import SetLicenseConfigurations from '../common/_set-license-configurations.mdx';
+import SetDatabaseConfigurations from '../common/_set-database-configurations.mdx';
+import SetServiceConfigurations from '../common/_set-service-configurations.mdx';
+import SetSecretNameConfigurations from '../common/_set-secret-name-configurations.mdx';
+import SetOptionalConfigurations from '../common/_set-optional-configurations.mdx';
+import ExampleCustomValues from '../common/_example-custom-values.mdx';
+
+ご自身の環境と前のステップでの決定に基づいて、カスタム値ファイル `scalardb-cluster.yaml` を作成します。
+
+<h4>必須設定を行う</h4>
+
+1. コンテナイメージ設定を行います。
+
+    <SetContainerImageConfigurations pricingModel="byol" />
+
+1. メンバーシップ設定を行います。
+
+    <SetMembershipConfigurations />
+
+1. ライセンス設定を行います。
+
+    <SetLicenseConfigurations />
+
+1. データベース設定を行います。
+
+    **バックエンドデータベースをデプロイする**の手順に従って PostgreSQL Pod をデプロイした場合は、山括弧内の内容を説明に従って置き換えて、以下の設定を行います。
+
+      ```yaml
+      scalardbCluster:
+        scalardbClusterNodeProperties: |
+          scalar.db.storage=jdbc
+          scalar.db.contact_points=jdbc:postgresql://postgresql-scalardb-cluster:5432/postgres
+          scalar.db.username=${env:SCALAR_DB_USERNAME}
+          scalar.db.password=${env:SCALAR_DB_PASSWORD}
+      ```
+
+    :::note
+
+    - 後のステップで Kubernetes シークレットを作成し、`scalardbCluster.secretName` 設定を行う必要があります。
+    - **バックエンドデータベースをデプロイする**で別のデータベースを選択した場合は、`scalardbCluster.scalardbClusterNodeProperties` にデータベース設定を行います。以下のいずれかのデータベースを選択して、これらの設定例を確認してください。また、山括弧内の内容を説明に従って置き換えてください。
+
+    <SetDatabaseConfigurations />
+
+    :::
+
+1. サービス設定を行います。
+
+    <SetServiceConfigurations k8sDistroName="Kubernetes" />
+
+1. シークレット名設定を行います。
+
+    <SetSecretNameConfigurations />
+
+<h4>オプション設定を行う</h4>
+
+<SetOptionalConfigurations />
+
+<h4>設定例</h4>
+
+<ExampleCustomValues imageRepository="ghcr.io/scalar-labs/scalardb-cluster-node-byol-premium" />

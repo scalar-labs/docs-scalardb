@@ -1,0 +1,55 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
+
+ScalarDB Cluster をデプロイまたはアップグレードした後、以下の点を確認してください：
+
+1. 山括弧内の内容を説明に従って置き換えて、Pod のステータスが `Running` であるか確認します。
+
+    <CodeBlock language="console">
+    {`${props.clientCli} get pod -n <${props.namespacePlaceHolder}>`}
+    </CodeBlock>
+
+    例えば、以下のように `STATUS` 列に `Running`、`READY` 列に `1/1` と表示されます：
+
+    <CodeBlock language="console">
+    {`$ ${props.clientCli} get pod -n default
+    NAME                                     READY   STATUS    RESTARTS   AGE
+    scalardb-cluster-node-5cbb9c6f94-7vr6d   1/1     Running   0          30s
+    scalardb-cluster-node-5cbb9c6f94-ql86r   1/1     Running   0          30s
+    scalardb-cluster-node-5cbb9c6f94-vpklh   1/1     Running   0          30s`}
+    </CodeBlock>
+
+1. 山括弧内の内容を説明に従って置き換えて、サービスが公開されているか確認します。
+
+    <CodeBlock language="console">
+    {`${props.clientCli} get svc -n <${props.namespacePlaceHolder}>`}
+    </CodeBlock>
+
+    <Tabs groupId="connectivity" queryString>
+      <TabItem value="external-k8s" label={`${props.k8sDistroName} クラスター外からのアクセス`} default>
+      **カスタム値ファイルの作成**で `scalardbCluster.service.type` を `LoadBalancer` に設定した場合、`-endpoint` サフィックスが付いたサービスの `EXTERNAL-IP` 列に IP アドレスが表示されます。例えば：
+
+      <CodeBlock language="console">
+      {`$ ${props.clientCli} get svc -n default
+      NAME                        TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)           AGE
+      kubernetes                  ClusterIP      10.96.0.1        <none>        443/TCP           6m33s
+      scalardb-cluster-endpoint   LoadBalancer   10.110.171.160   127.0.0.1     60053:30768/TCP   3m57s
+      scalardb-cluster-headless   ClusterIP      None             <none>        60053/TCP         3m57s
+      scalardb-cluster-metrics    ClusterIP      10.109.90.225    <none>        9080/TCP          3m57s`}
+      </CodeBlock>
+
+      </TabItem>
+      <TabItem value="internal-k8s" label={`${props.k8sDistroName} クラスター内からのアクセス`}>
+      **カスタム値ファイルの作成**で `scalardbCluster.service.type` を `ClusterIP` に設定した場合、`-endpoint` サフィックスが付いたサービスの `CLUSTER-IP` 列に IP アドレスが表示されます。例えば：
+
+      <CodeBlock language="console">
+      {`$ ${props.clientCli} get svc -n default
+      NAME                        TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)     AGE
+      kubernetes                  ClusterIP   10.96.0.1        <none>        443/TCP     9m54s
+      scalardb-cluster-endpoint   ClusterIP   10.110.171.160   <none>        60053/TCP   7m18s
+      scalardb-cluster-headless   ClusterIP   None             <none>        60053/TCP   7m18s
+      scalardb-cluster-metrics    ClusterIP   10.109.90.225    <none>        9080/TCP    7m18s`}
+      </CodeBlock>
+      </TabItem>
+    </Tabs>

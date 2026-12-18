@@ -1,0 +1,53 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
+
+<Tabs groupId="operations" queryString>
+  <TabItem value="deploy" label="デプロイ" default>
+  以下のように `helm install` コマンドを使用して {props.productName} をデプロイしてください。
+
+  <CodeBlock language="console">helm install &lt;RELEASE_NAME&gt; {props.helmRepoName}/{props.helmChartName} -f {props.helmChartName}.yaml --namespace &lt;{props.namespacePlaceHolder}&gt; --version &lt;CHART_VERSION&gt;</CodeBlock>
+
+  :::note
+
+  - `<RELEASE_NAME>` をデプロイメントの任意の（一意の）名前に変更してください。
+  - `--namespace` オプションについては、<code>\<{props.namespacePlaceHolder}\></code> を {props.productName} をデプロイしたい Kubernetes 名前空間の名前に変更してください。
+  - `--version` オプションについては、`<CHART_VERSION>` を前のステップでメモしたバージョンに変更してください。
+
+  :::
+  </TabItem>
+  <TabItem value="upgrade" label="アップグレード">
+  以下のように `helm upgrade` コマンドを使用して既存の {props.productName} デプロイメントをアップグレードしてください。
+
+  <CodeBlock language="console">helm upgrade &lt;RELEASE_NAME&gt; {props.helmRepoName}/{props.helmChartName} -f {props.helmChartName}.yaml --namespace &lt;{props.namespacePlaceHolder}&gt; --version &lt;CHART_VERSION&gt;</CodeBlock>
+
+  :::note
+
+  - `<RELEASE_NAME>` をアップグレードしたいデプロイメントの任意の（一意の）名前に変更してください。
+  - `--namespace` オプションについては、<code>\<{props.namespacePlaceHolder}\></code> を {props.productName} をアップグレードしたい Kubernetes 名前空間の名前に変更してください。
+  - `--version` オプションについては、`<CHART_VERSION>` を前のステップでメモしたバージョンに変更してください。
+
+  :::
+
+  :::important
+
+  {props.productName} のバージョンのダウングレードはサポートされていません。バージョン番号を指定する際は、以下のことのみ可能です。
+
+  - 既存のデプロイメントと同じバージョンを指定する。例えば、設定を更新する場合などに行うことがあります。
+  - 既存のデプロイメントよりも大きなバージョンを指定する。例えば、{props.productName} のバージョンをアップグレードする場合などに行うことがあります。
+
+  :::
+  </TabItem>
+  <TabItem value="uninstall" label="アンインストール">
+  以下のように `helm uninstall` コマンドを使用して既存の {props.productName} デプロイメントをアンインストールしてください。
+
+  <CodeBlock language="console">helm uninstall &lt;RELEASE_NAME&gt; --namespace &lt;{props.namespacePlaceHolder}&gt;</CodeBlock>
+
+  :::note
+
+  - `<RELEASE_NAME>` をアンインストールしたいデプロイメントの任意の（一意の）名前に変更してください。
+  - `--namespace` オプションについては、<code>\<{props.namespacePlaceHolder}\></code> を {props.productName} をアンインストールしたい Kubernetes 名前空間の名前に変更してください。
+
+  :::
+  </TabItem>
+</Tabs>

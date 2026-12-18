@@ -1,0 +1,79 @@
+---
+tags:
+  - Enterprise Standard
+  - Enterprise Premium
+displayed_sidebar: docsJapanese
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import TranslationBanner from '/src/components/_translation-ja-jp.mdx';
+import Minikube from '../components/deploy-scalardb-cluster/minikube/_minikube.mdx';
+import OpenShift from '../components/deploy-scalardb-cluster/openshift/_openshift.mdx';
+
+# ScalarDB Cluster をデプロイする
+
+<TranslationBanner />
+
+このガイドは、サポートされているデプロイオプションの包括的な概要を提供することで、さまざまなプラットフォームで ScalarDB Cluster を設定およびデプロイするのに役立ちます。ご自身の環境と要件に合ったアプローチを選択するために、プラットフォームと価格モデルのさまざまな組み合わせから選択できます。
+
+## プラットフォームと価格モデルの選択
+
+ScalarDB Cluster は以下のプラットフォームおよび価格モデルタイプをサポートしています：
+
+1. プラットフォーム
+   - Amazon Elastic Kubernetes Service (EKS)
+   - Azure Kubernetes Service (AKS)
+   - Google Kubernetes Engine (GKE)
+   - Red Hat OpenShift (OpenShift)
+   - 開発目的専用の minikube
+   - その他のプラットフォーム
+1. 価格モデル
+   - Pay as you go (PAYG)
+   - Bring your own license (BYOL)
+
+続行する前に、利用するプラットフォームと価格モデルの組み合わせを決定してください。
+
+<details>
+<summary>サポートされている組み合わせのマトリックス</summary>
+
+| プラットフォーム | 価格モデル |
+|-----------------|-----------|
+| EKS             | PAYG + BYOL   |
+| AKS             | BYOL          |
+| GKE             | PAYG + BYOL   |
+| OpenShift       | BYOL          |
+| minikube        | BYOL          |
+| その他のプラットフォーム | [お問い合わせ](https://www.scalar-labs.com/contact) |
+
+</details>
+
+ScalarDB Cluster のデプロイ方法について、サポートされている組み合わせのマトリックスに基づいて以下のタブを選択してください：
+
+<Tabs groupId="platform" queryString>
+  <TabItem value="eks" label="EKS" default>
+    ScalarDB Cluster を AWS にデプロイする場合は、[Amazon Elastic Kubernetes Service (EKS) への ScalarDB Cluster のデプロイ](../scalar-kubernetes/ManualDeploymentGuideScalarDBClusterOnEKS.mdx) を参照してください。
+  </TabItem>
+  <TabItem value="aks" label="AKS">
+    AKS はサポートされています。デプロイガイドは近日公開予定です。
+  </TabItem>
+  <TabItem value="gke" label="GKE">
+    ScalarDB Cluster を Google Cloud にデプロイする場合は、[Google Cloud Marketplace を通じた ScalarDB Cluster のデプロイ](./deploy-scalardb-cluster-google-cloud-marketplace.mdx) を参照してください。
+  </TabItem>
+  <TabItem value="openshift" label="OpenShift">
+    <OpenShift />
+  </TabItem>
+  <TabItem value="minikube" label="minikube">
+
+:::note
+
+minikube は開発およびテスト目的専用です。本番環境では minikube を使用しないでください。
+
+:::
+
+    <Minikube />
+  </TabItem>
+  <TabItem value="other" label="その他のプラットフォーム">
+    その他のプラットフォームを使用する場合は、[お問い合わせ](https://www.scalar-labs.com/contact)ください。
+  </TabItem>
+</Tabs>
