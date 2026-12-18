@@ -1,0 +1,17 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import OpenShiftCli from './_openshift-cli.mdx';
+import OpenShiftGui from './_openshift-gui.mdx';
+
+<h2>OpenShift への ScalarDB Cluster のデプロイ</h2>
+
+このセクションでは、OpenShift に ScalarDB Cluster をデプロイする方法について説明します。`helm install` コマンドを使用した CLI 経由、または OpenShift Web コンソール経由の GUI を通じて、OpenShift 環境に ScalarDB Cluster をデプロイできます。
+
+<Tabs groupId="deploy-method" queryString>
+  <TabItem value="cli" label="CLI (ターミナル)" default>
+    <OpenShiftCli />
+  </TabItem>
+  <TabItem value="gui" label="GUI (Web コンソール)">
+    <OpenShiftGui />
+  </TabItem>
+</Tabs>

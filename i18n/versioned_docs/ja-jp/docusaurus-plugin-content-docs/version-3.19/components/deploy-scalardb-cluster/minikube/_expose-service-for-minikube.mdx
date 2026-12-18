@@ -1,0 +1,22 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Tabs groupId="connectivity" queryString>
+  <TabItem value="external-k8s" label="Kubernetes クラスター外からのアクセス" default>
+    **カスタム値ファイルの作成**で `scalardbCluster.service.type` を `LoadBalancer` に設定した場合、minikube の外部から ScalarDB Cluster デプロイメントにアクセスできるようにするには、`minikube tunnel` コマンドを実行してサービスを公開する必要があります。
+
+    ```console
+    minikube tunnel
+    ```
+
+:::note
+
+`minikube tunnel` コマンドを実行し続ける必要があるため、別のターミナルで `minikube tunnel` コマンドを実行してください。
+
+:::
+
+  </TabItem>
+  <TabItem value="internal-k8s" label="Kubernetes クラスター内からのアクセス">
+    **カスタム値ファイルの作成**で `scalardbCluster.service.type` を `ClusterIP` に設定した場合、minikube 外部にサービスを公開しないため、コマンドを実行する必要はありません。
+  </TabItem>
+</Tabs>

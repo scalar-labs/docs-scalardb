@@ -1,0 +1,37 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+ScalarDB Cluster をデプロイまたはアップグレードした後、以下の点を確認してください：
+
+1. Pod のステータスが `Running` であるか以下の手順で確認します：
+
+    1. **Topology** タブを選択し、リリースの円の中にある **ScalarDB アイコン** をクリックします。
+
+        ![デプロイ確認 1](../images/openshift/openshift-check-deployment-1.png)
+
+    1. 右ペインで各 Pod のステータスを確認できます。
+
+        ![デプロイ確認 2](../images/openshift/openshift-check-deployment-2.png)
+
+1. サービスが公開されているか以下の手順で確認します：
+
+    1. **Topology** タブを選択し、リリースの円の中にある **ScalarDB アイコン** をクリックします。
+
+        ![デプロイ確認 1](../images/openshift/openshift-check-deployment-1.png)
+
+    1. 右ペインをスクロールダウンして、`-endpoint` サフィックスが付いたサービスをクリックします。
+
+        ![デプロイ確認 3](../images/openshift/openshift-check-deployment-3.png)
+
+        <Tabs groupId="connectivity" queryString>
+            <TabItem value="external-k8s" label="OpenShift クラスター外からのアクセス" default>
+                **カスタム値ファイルの作成**で `scalardbCluster.service.type` を `LoadBalancer` に設定した場合、**Type** 列に **External load balancer** が表示され、**Location** 列に実際の IP アドレスまたはホスト名が表示されます。IP アドレスまたはホスト名の実際の値はご自身の環境によって異なります。
+
+                ![デプロイ確認 4](../images/openshift/openshift-check-deployment-4.png)
+            </TabItem>
+            <TabItem value="internal-k8s" label="OpenShift クラスター内からのアクセス">
+                **カスタム値ファイルの作成**で `scalardbCluster.service.type` を `ClusterIP` に設定した場合、**Type** 列に **Cluster IP** が表示され、**Location** 列に実際の IP アドレスが表示されます。
+
+                ![デプロイ確認 5](../images/openshift/openshift-check-deployment-5.png)
+            </TabItem>
+        </Tabs>
