@@ -1,0 +1,27 @@
+1. [公式 minikube ドキュメントの **1 Installation** セクション](https://minikube.sigs.k8s.io/docs/start/)の指示に従って minikube をインストールします。最新バージョンの minikube のインストールを推奨します。
+
+1. 山括弧内の内容を説明に従って置き換えて、[`minikube start`](https://minikube.sigs.k8s.io/docs/commands/start/) コマンドを実行して Kubernetes クラスターを起動します。
+
+    ```console
+    minikube start --kubernetes-version=<KUBERNETES_VERSION>
+    ```
+
+    :::note
+
+    サポートされているバージョンの Kubernetes を指定する必要があります。サポートされている Kubernetes バージョンは[要件](../requirements#kubernetes)ページで確認できます。
+
+    :::
+
+1. Kubernetes クラスターが起動しているか確認します。
+
+    ```console
+    kubectl get node
+    ```
+
+    以下のように `STATUS` が `Ready` と表示されます：
+
+    ```console
+    $ kubectl get node
+    NAME       STATUS   ROLES           AGE   VERSION
+    minikube   Ready    control-plane   65m   vX.YY.Z
+    ```
