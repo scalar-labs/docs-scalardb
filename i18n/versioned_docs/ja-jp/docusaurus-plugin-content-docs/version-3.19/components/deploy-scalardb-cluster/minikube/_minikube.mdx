@@ -1,0 +1,49 @@
+import Prerequisites from '../common/_prerequisites.mdx';
+import DeployMinikube from './_deploy-minikube.mdx';
+import CreateKubernetesNamespace from '../common/_create-kubernetes-namespace.mdx';
+import DeployDatabaseForMinikube from './_deploy-databases-for-minikube.mdx';
+import CreateCustomValuesForMinikube from './_create-custom-values-for-minikube.mdx';
+import CreateSecret from '../common/_create-secret.mdx';
+import HelmCommandUsage from '../common/_scalardb-cluster-helm-command-usage.mdx';
+import ExposeServiceForMinikube from './_expose-service-for-minikube.mdx';
+import CheckYourDeployment from '../common/_check-your-deployment.mdx';
+
+<h2>開発およびテスト目的での minikube への ScalarDB Cluster のデプロイ</h2>
+
+このセクションでは、開発およびテスト目的で minikube に ScalarDB Cluster をデプロイする方法について説明します。
+
+<h3>前提条件</h3>
+
+<Prerequisites />
+
+<h3>Kubernetes クラスターをデプロイする</h3>
+
+<DeployMinikube />
+
+<h3>Kubernetes 名前空間を作成する</h3>
+
+<CreateKubernetesNamespace />
+
+<h3>バックエンドデータベースをデプロイする</h3>
+
+<DeployDatabaseForMinikube />
+
+<h3>カスタム値ファイルを作成する</h3>
+
+<CreateCustomValuesForMinikube />
+
+<h3>シークレットを作成する</h3>
+
+<CreateSecret clientCli="kubectl" namespacePlaceHolder="KUBERNETES_NAMESPACE" />
+
+<h3>Helm Chart を使用して ScalarDB Cluster をデプロイする</h3>
+
+<HelmCommandUsage helmRepoName="scalar-labs" helmRepoUrl="https://scalar-labs.github.io/helm-charts" namespacePlaceHolder="KUBERNETES_NAMESPACE" productName="ScalarDB Cluster" helmChartName="scalardb-cluster" />
+
+<h3>サービスを公開する</h3>
+
+<ExposeServiceForMinikube />
+
+<h3>デプロイメントを確認する</h3>
+
+<CheckYourDeployment clientCli="kubectl" namespacePlaceHolder="KUBERNETES_NAMESPACE" k8sDistroName="Kubernetes" />

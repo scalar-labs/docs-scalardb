@@ -1,0 +1,29 @@
+import CodeBlock from '@theme/CodeBlock';
+
+上記のすべての設定は1つの `scalardb-cluster.yaml` ファイルにまとめます。複数のステップで `scalardbCluster.scalardbClusterNodeProperties` を設定する場合は、すべてのプロパティ行を1つの `scalardbClusterNodeProperties` ブロックにまとめてください。例：
+
+<CodeBlock language="yaml">
+{`scalardbCluster:
+  # イメージ設定
+  image:
+    repository: "${props.imageRepository}"
+  # プロパティ
+  scalardbClusterNodeProperties: |
+    # メンバーシップ設定
+    scalar.db.cluster.membership.type=KUBERNETES
+    scalar.db.cluster.membership.kubernetes.endpoint.namespace_name=\$\{env:SCALAR_DB_CLUSTER_MEMBERSHIP_KUBERNETES_ENDPOINT_NAMESPACE_NAME\}
+    scalar.db.cluster.membership.kubernetes.endpoint.name=\$\{env:SCALAR_DB_CLUSTER_MEMBERSHIP_KUBERNETES_ENDPOINT_NAME\}
+    # ライセンス設定
+    scalar.db.cluster.node.licensing.license_key=<YOUR_LICENSE_KEY>
+    scalar.db.cluster.node.licensing.license_check_cert_pem=<CERTIFICATE>
+    # データベース設定
+    scalar.db.storage=jdbc
+    scalar.db.contact_points=<JDBC_URL>
+    scalar.db.username=\$\{env:SCALAR_DB_USERNAME\}
+    scalar.db.password=\$\{env:SCALAR_DB_PASSWORD\}
+  # サービス設定
+  service:
+    type: "LoadBalancer"
+  # シークレット設定
+  secretName: "scalardb-cluster-credentials"`}
+</CodeBlock>

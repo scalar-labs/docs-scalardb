@@ -1,0 +1,9 @@
+import CodeBlock from '@theme/CodeBlock';
+
+`scalardbCluster.image.repository` にコンテナイメージ設定を行います。OpenShift では、ScalarDB Cluster Enterprise Premium のみ利用可能です。
+
+<CodeBlock language="yaml">
+{`scalardbCluster:
+  image:
+    repository: "registry.connect.redhat.com/scalar-labs/scalardb-cluster-node-ubi-byol-premium"`}
+</CodeBlock>
