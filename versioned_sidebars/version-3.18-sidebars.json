@@ -1787,6 +1787,11 @@
           "items": [
             {
               "type": "doc",
+              "id": "scalardb-cluster/deploy-scalardb-cluster",
+              "label": "ScalarDB Cluster をデプロイ [NEW]"
+            },
+            {
+              "type": "doc",
               "id": "scalardb-cluster/setup-scalardb-cluster-on-kubernetes-by-using-helm-chart",
               "label": "ScalarDB Cluster をローカルにデプロイ"
             },

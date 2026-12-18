@@ -747,9 +747,9 @@ const sidebars = {
           collapsible: true,
           items: [
             {
-              "type": "doc",
-              "id": "scalardb-cluster/deploy-scalardb-cluster",
-              "label": "Deploy ScalarDB Cluster [NEW]"
+              type: 'doc',
+              id: 'scalardb-cluster/deploy-scalardb-cluster',
+              label: 'Deploy ScalarDB Cluster [NEW]'
             },
             {
               type: 'doc',
@@ -1870,6 +1870,11 @@ const sidebars = {
           label: 'ScalarDB Cluster をデプロイ',
           collapsible: true,
           items: [
+            {
+              type: 'doc',
+              id: 'scalardb-cluster/deploy-scalardb-cluster',
+              label: 'ScalarDB Cluster をデプロイ [NEW]'
+            },
             {
               type: 'doc',
               id: 'scalardb-cluster/setup-scalardb-cluster-on-kubernetes-by-using-helm-chart',
