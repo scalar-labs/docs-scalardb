@@ -1942,7 +1942,7 @@ const sidebars = {
             },
             {
               type: 'category',
-              label: 'Getting Started Guides',
+              label: 'はじめようガイド',
               collapsible: true,
               items: [
                 {
