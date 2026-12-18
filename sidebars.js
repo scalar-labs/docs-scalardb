@@ -173,7 +173,7 @@ const sidebars = {
         {
           type: 'doc',
           id: 'scalardb-saga/getting-started-with-scalardb-saga',
-          label: 'Try Using ScalarDB Saga to Run Saga Transactions',
+          label: 'Try Using ScalarDB Saga to Run Saga Transactions [NEW]',
         },
         {
           type: 'category',
@@ -636,7 +636,7 @@ const sidebars = {
         },
         {
           type: 'category',
-          label: 'Run Saga Transactions',
+          label: 'Run Saga Transactions [NEW]',
           collapsible: true,
           link: {
             type: 'doc',
@@ -646,12 +646,12 @@ const sidebars = {
             {
               type: 'doc',
               id: 'scalardb-saga/model-your-workflow',
-              label: 'Model Your Workflow',
+              label: 'Model Your Workflow [NEW]',
             },
             {
                 type: 'doc',
                 id: 'scalardb-saga/run-saga-transactions',
-                label: 'Run Saga Transactions',
+                label: 'Run Saga Transactions [NEW]',
             },
             {
               type: 'category',
@@ -661,12 +661,12 @@ const sidebars = {
                 {
                 type: 'doc',
                 id: 'scalardb-saga/configurations',
-                label: 'ScalarDB Saga Configurations',
+                label: 'ScalarDB Saga Configurations [NEW]',
                 },
                 {
                   type: 'doc',
                   id: 'scalardb-saga/rest-api',
-                  label: 'ScalarDB Saga REST API',
+                  label: 'ScalarDB Saga REST API [NEW]',
                 },
               ],
             },
@@ -1119,7 +1119,7 @@ const sidebars = {
             {
               type: 'doc',
               id: 'scalardb-saga/scalardb-saga-status-codes',
-              label: 'ScalarDB Saga',
+              label: 'ScalarDB Saga [NEW]',
             },
             {
               "type": "doc",
