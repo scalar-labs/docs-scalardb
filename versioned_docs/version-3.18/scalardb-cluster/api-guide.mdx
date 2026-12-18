@@ -725,7 +725,7 @@ The following table shows who can execute each role-related operation.
 
 :::note
 
-If the current user is authenticated but doesn't meet the requirements, the operation throws `ExecutionException` for which `isAuthorizationError()` returns `true`. For details, see [Authentication and authorization exceptions](#authentication-and-authorization-exceptions).
+If the current user is authenticated but doesn't meet the requirements, the operation throws `ExecutionException` for which `isAuthorizationError()` returns `true`. For details, see [Handle authentication and authorization exceptions](#handle-authentication-and-authorization-exceptions).
 
 :::
 
@@ -947,7 +947,7 @@ boolean canRead = admin.hasPrivilege("user1", "ns", "tbl", AuthAdmin.Privilege.R
 admin.revokeRoleFromUser("user1", "analyst");
 ```
 
-For details about handling failures from these APIs, see [Authentication and authorization exceptions](#authentication-and-authorization-exceptions).
+For details about handling failures from these APIs, see [Handle authentication and authorization exceptions](#handle-authentication-and-authorization-exceptions).
 
 ## Transaction API
 
