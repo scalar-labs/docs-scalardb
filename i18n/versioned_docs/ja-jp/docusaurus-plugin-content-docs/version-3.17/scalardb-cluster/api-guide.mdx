@@ -693,7 +693,7 @@ Set<AuthAdmin.Privilege> tablePrivileges = admin.getPrivileges("username", "name
 
 :::note
 
-現在のユーザーが認証済みであっても要件を満たさない場合、操作は `isAuthorizationError()` が `true` を返す `ExecutionException` をスローします。詳細については、[認証と認可の例外](#認証と認可の例外)を参照してください。
+現在のユーザーが認証済みであっても要件を満たさない場合、操作は `isAuthorizationError()` が `true` を返す `ExecutionException` をスローします。詳細については、[認証と認可の例外を処理する](#認証と認可の例外を処理する)を参照してください。
 
 :::
 
@@ -912,7 +912,7 @@ admin.grantRoleToUser("user1", "analyst", false);
 admin.revokeRoleFromUser("user1", "analyst");
 ```
 
-これらの API からの失敗の処理の詳細については、[認証と認可の例外](#認証と認可の例外)を参照してください。
+これらの API からの失敗の処理の詳細については、[認証と認可の例外を処理する](#認証と認可の例外を処理する)を参照してください。
 
 ## Transaction API
 
