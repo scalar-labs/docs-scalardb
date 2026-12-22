@@ -107,12 +107,6 @@ const config = {
                 banner: 'unmaintained',
                 className: '3.16.9',
               },
-              "3.15": {
-                label: '3.15',
-                path: '3.15',
-                banner: 'unmaintained',
-                className: '3.15.9',
-              },
             },
           },
           googleTagManager: {
@@ -137,7 +131,7 @@ const config = {
 
   customFields: {
     // The following versions have Japanese docs, so the language dropdown should be displayed only when visitors are reading these versions of docs.
-    allowedLanguageDropdownVersions: ["current", "latest", "3.18", "3.17", "3.16", "3.15"],
+    allowedLanguageDropdownVersions: ["current", "latest", "3.18", "3.17", "3.16"],
 
     // These pre-written queries are used in the Google AI Mode feature. Update these queries as needed when new features are added or when you want to highlight specific features in the Google AI Mode. For more information, see /src/components/GoogleAIModeSearch/index.js.
     prewrittenQueries: [
