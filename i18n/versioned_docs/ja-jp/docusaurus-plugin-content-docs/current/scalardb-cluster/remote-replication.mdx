@@ -335,7 +335,7 @@ LogApplier 設定は、レプリケーションデータが処理され、バッ
 
 ### データベース選択
 
-Coordinator データベースとレプリケーションデータベース (共有コンポーネント) が利用不可の場合、プライマリサイトはトランザクションをコミットできず、LogApplier はレプリケーションデータを処理できません。そのため、災害耐性要件を満たす高可用性データベース ([`scalar.db.multi_storage.storages.coordinator.*`](../configurations.mdx#マルチストレージのサポート) と [`scalar.db.multi_storage.storages.replication.*`](../configurations.mdx#マルチストレージのサポート)) を選択し、データをレプリケートする場所に応じて複数の AZ またはリージョン間で同期レプリケーションを行う必要があります (たとえば、整合性レベルとして Strong を設定した Cosmos DB)。
+Coordinator データベースとレプリケーションデータベース (共有コンポーネント) が利用不可の場合、プライマリサイトはトランザクションをコミットできず、LogApplier はレプリケーションデータを処理できません。そのため、災害耐性要件を満たす高可用性データベース ([`scalar.db.multi_storage.storages.coordinator.*`](../configurations.mdx#マルチストレージ設定) と [`scalar.db.multi_storage.storages.replication.*`](../configurations.mdx#マルチストレージ設定)) を選択し、データをレプリケートする場所に応じて複数の AZ またはリージョン間で同期レプリケーションを行う必要があります (たとえば、整合性レベルとして Strong を設定した Cosmos DB)。
 
 ### パフォーマンスチューニング
 
