@@ -103,6 +103,7 @@ There are some limitations to the encryption feature:
 - Encrypted columns are stored in the underlying database as the `BLOB` type, so encrypted columns that are larger than the maximum size of the `BLOB` type cannot be stored. To see if the database you're using has a maximum size for the `BLOB` type, see [Learn About Database Adapters](../database-adapters.mdx).
 - Encrypted columns cannot be renamed.
 - Encrypted columns cannot be altered to change their data types.
+- Tables that have encrypted columns cannot be renamed.
 
 ## Wire encryption
 
