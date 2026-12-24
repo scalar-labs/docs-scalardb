@@ -19,6 +19,10 @@ Spring Data JDBC for ScalarDB extends Spring Data JDBC, but full compatibility i
 
 :::
 
+## Spring Boot version compatibility
+
+Spring Data JDBC for ScalarDB has been tested with Spring Boot 2, 3, and 4; however, Spring Boot 3 and 4 require Java 17 or later.
+
 ## Add Spring Data JDBC for ScalarDB to your project
 
 To add the dependencies on Spring Data JDBC for ScalarDB by using Gradle, use the following, replacing `<X.Y.Z>` with the versions of Spring Data JDBC for ScalarDB and the related library, respectively, that you are using:
@@ -962,10 +966,6 @@ JdbcTemplate template;
 @Autowired
 JdbcTemplate scalarDbTemplate;
 ```
-
-## Spring Boot version compatibility
-
-Spring Data JDBC for ScalarDB is tested with Spring Boot 2, 3, and 4.
 
 ## Troubleshooting
 
