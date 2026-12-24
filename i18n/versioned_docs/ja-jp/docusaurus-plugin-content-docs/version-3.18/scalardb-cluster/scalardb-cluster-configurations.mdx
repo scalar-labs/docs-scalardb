@@ -1705,9 +1705,9 @@ LogApplier 設定は、レプリケーションデータがどのように処理
 - **説明:** トランザクショングループ重複排除キャッシュの有効期限時間。LogApplier は、レプリケーションデータベースから同じトランザクショングループを再処理することを避けるためにこのキャッシュを使用します。
 - **デフォルト値:** `10000` (10秒)
 
-##### `log_applier.transaction_handler.threads`
+##### `log_applier.transaction_applier.threads`
 
-- **フィールド:** `scalar.db.replication.log_applier.transaction_handler.threads`
+- **フィールド:** `scalar.db.replication.log_applier.transaction_applier.threads`
 - **説明:** LogApplier トランザクション処理のスレッド数。この値を増やすとレプリケーションパフォーマンスが向上する可能性がありますが、リソース消費量も増加します。
 - **デフォルト値:** `128`
 

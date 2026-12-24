@@ -289,9 +289,9 @@ LogApplier 設定は、レプリケーションデータが処理され、バッ
 - **説明:** トランザクショングループ重複除去キャッシュの有効期限。LogApplier はこのキャッシュを使用して、レプリケーションデータベースから同じトランザクショングループを再処理することを回避します。
 - **デフォルト値:** `10000`
 
-#### `log_applier.transaction_handler.threads`
+#### `log_applier.transaction_applier.threads`
 
-- **フィールド:** `scalar.db.replication.log_applier.transaction_handler.threads`
+- **フィールド:** `scalar.db.replication.log_applier.transaction_applier.threads`
 - **説明:** LogApplier トランザクション処理用のスレッド数。この値を増やすとレプリケーションパフォーマンスが向上する可能性がありますが、リソース消費が増加します。
 - **デフォルト値:** `128`
 
@@ -347,7 +347,7 @@ Coordinator データベースとレプリケーションデータベース (共
 
 #### LogApplier パフォーマンスチューニング
 
-バックアップサイトでは、並列処理パフォーマンスとリソース消費のバランスを取るために、スレッド数 ([`scalar.db.replication.log_applier.transaction_group_scanner.threads`](#log_appliertransaction_group_scannerthreads) と [`scalar.db.replication.log_applier.transaction_handler.threads`](#log_appliertransaction_handlerthreads)) を調整してください。
+バックアップサイトでは、並列処理パフォーマンスとリソース消費のバランスを取るために、スレッド数 ([`scalar.db.replication.log_applier.transaction_group_scanner.threads`](#log_appliertransaction_group_scannerthreads) と [`scalar.db.replication.log_applier.transaction_applier.threads`](#log_appliertransaction_applierthreads)) を調整してください。
 
 #### 高レイテンシデータベース環境
 
