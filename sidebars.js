@@ -1149,11 +1149,6 @@ const sidebars = {
         },
         {
           type: 'doc',
-          id: 'scalardb-cluster/compatibility',
-          label: 'ScalarDB Cluster Compatibility Matrix',
-        },
-        {
-          type: 'doc',
           id: 'scalardb-analytics/design',
           label: 'ScalarDB Analytics Design',
         },
@@ -2265,11 +2260,6 @@ const sidebars = {
           key: 'develop-scalardb-cluster-ja-jp-3.20',
           id: 'scalardb-cluster/index',
           label: 'ScalarDB Cluster',
-        },
-        {
-          type: 'doc',
-          id: 'scalardb-cluster/compatibility',
-          label: 'ScalarDB Cluster 互換性マトリックス',
         },
         {
           type: 'doc',
