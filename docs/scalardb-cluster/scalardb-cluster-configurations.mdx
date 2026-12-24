@@ -1679,9 +1679,9 @@ LogApplier configurations control how replication data is processed and applied 
 - **Description:** Expiration time for transaction group deduplication cache. LogApplier uses this cache to avoid reprocessing the same transaction groups from the replication database.
 - **Default value:** `10000` (10 seconds)
 
-##### `log_applier.transaction_handler.threads`
+##### `log_applier.transaction_applier.threads`
 
-- **Field:** `scalar.db.replication.log_applier.transaction_handler.threads`
+- **Field:** `scalar.db.replication.log_applier.transaction_applier.threads`
 - **Description:** Number of threads for LogApplier transaction handling. Increasing this value may improve replication performance but increases resource consumption.
 - **Default value:** `128`
 
