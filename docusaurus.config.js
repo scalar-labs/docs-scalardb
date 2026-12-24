@@ -536,6 +536,23 @@ function buildRedirectsConfig() {
       to: '/docs/latest/scalardb-cluster-dotnet-client-sdk/',
       from: '/docs/latest/scalardb-cluster-dotnet-client-sdk/overview',
     },
+    // The ScalarDB Cluster compatibility matrix was folded into each version's requirements page.
+    {
+      to: '/docs/latest/requirements#client-sdk-compatibility',
+      from: '/docs/latest/scalardb-cluster/compatibility',
+    },
+    {
+      to: '/docs/3.19/requirements#client-sdk-compatibility',
+      from: '/docs/3.19/scalardb-cluster/compatibility',
+    },
+    {
+      to: '/docs/3.18/requirements#client-sdk-compatibility',
+      from: '/docs/3.18/scalardb-cluster/compatibility',
+    },
+    {
+      to: '/docs/3.17/requirements#client-sdk-compatibility',
+      from: '/docs/3.17/scalardb-cluster/compatibility',
+    },
   ];
   const existingFromPaths = new Set(
     staticRedirects.flatMap(r => (Array.isArray(r.from) ? r.from : [r.from]))
