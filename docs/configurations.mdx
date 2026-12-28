@@ -769,7 +769,7 @@ The following are additional configurations available for ScalarDB.
 ### `metadata.cache_expiration_time_secs`
 
 - **Field:** `scalar.db.metadata.cache_expiration_time_secs`
-- **Description:** ScalarDB has a metadata cache to reduce the number of requests to the database. This setting specifies the expiration time of the cache in seconds. If you specify `-1`, the cache will never expire.
+- **Description:** ScalarDB has a metadata cache to reduce the number of requests to the database. This setting specifies the expiration time of the cache in seconds. If you specify `-1`, the cache will never expire. If you change the schema of a table, you might need to wait until this expiration time is reached for the change to be applied. If you specify `-1`, you will need to restart the applications that use ScalarDB for the change to be applied.
 - **Default value:** `60`
 
 ### `consensus_commit.include_metadata.enabled`
