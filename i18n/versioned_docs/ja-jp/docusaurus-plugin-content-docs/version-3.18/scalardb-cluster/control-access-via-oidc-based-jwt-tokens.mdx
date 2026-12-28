@@ -74,7 +74,7 @@ OIDC ベース ABAC が有効な場合、ScalarDB Cluster は JWT から ABAC �
 
 ABAC クレームが存在するが ScalarDB ユーザーの権限を超えている場合、リクエストは拒否されます。OIDC ベース ABAC が有効で、JWT から ABAC クレームが欠落している場合も、リクエストは拒否されます。
 
-ABAC の詳細については、[ユーザーアクセスをきめ細かく制御する](./authorize-with-abac.mdx)を参照してください。クレーム構造と検証ルールの詳細については、[JWT ABAC クレームリファレンス](#jwt-abac-claim-reference)を参照してください。
+ABAC の詳細については、[ユーザーアクセスをきめ細かく制御する](./authorize-with-abac.mdx)を参照してください。クレーム構造と検証ルールの詳細については、[JWT ABAC クレームリファレンス](#jwt-abac-クレームリファレンス)を参照してください。
 
 ## 設定
 
@@ -91,7 +91,7 @@ ABAC の詳細については、[ユーザーアクセスをきめ細かく制�
 | `scalar.db.cluster.auth.oidc.audience.name`             | JWT `aud` クレームの期待値。                                                           | `scalardb`    |
 | `scalar.db.cluster.auth.oidc.abac.enabled`              | OIDC ベース ABAC を有効にするかどうか。`true` の場合、JWT には ABAC クレームが必要です。                 | `false`       |
 
-追加のサーバー側設定 (キャッシュ TTL、クロックスキューなど) については、ScalarDB Cluster 設定の [OIDC 設定](./scalardb-cluster-configurations.mdx#oidc-configurations)を参照してください。
+追加のサーバー側設定 (キャッシュ TTL、クロックスキューなど) については、ScalarDB Cluster 設定の [OIDC 設定](./scalardb-cluster-configurations.mdx#oidc-設定)を参照してください。
 
 ### クライアント側設定
 
@@ -108,7 +108,7 @@ ABAC の詳細については、[ユーザーアクセスをきめ細かく制�
 
 :::
 
-追加のクライアント側設定については、ScalarDB Cluster 設定の[プリミティブインターフェース](./scalardb-cluster-configurations.mdx#configurations-for-the-primitive-interface)および [SQL インターフェース](./scalardb-cluster-configurations.mdx#configurations-for-the-sql-interface)の設定を参照してください。
+追加のクライアント側設定については、ScalarDB Cluster 設定の[プリミティブインターフェース](./scalardb-cluster-configurations.mdx#プリミティブインターフェースの設定)および [SQL インターフェース](./scalardb-cluster-configurations.mdx#sql-インターフェースの設定)の設定を参照してください。
 
 ## チュートリアル - OIDC と ABAC でアクセス制御
 
@@ -755,7 +755,7 @@ docker compose down
 |-------|---------------|------------|
 | JWT 検証エラー | `trusted_issuers` 設定が Keycloak 発行者 URL と一致しない。 | Keycloak レルム設定を確認し、`{keycloak_url}/realms/{realm}/.well-known/openid-configuration` にアクセスして発行者 URL を確認してください。 |
 | ユーザーが見つからない | `username.claim_name` で指定されたクレームが JWT から欠落している、または ScalarDB ユーザーが存在しない。 | JWT をデコードしてクレームを確認し、SQL CLI で `SHOW USERS` を実行してユーザーが存在することを確認してください。 |
-| ABAC クレーム検証エラー | クレーム値が ScalarDB ユーザーの権限を超えている、またはクレームが内部一貫性ルールに違反している。 | [検証ルール](#validation-rules)を参照し、クレーム値がユーザーの承認範囲内にあることを確認してください。 |
+| ABAC クレーム検証エラー | クレーム値が ScalarDB ユーザーの権限を超えている、またはクレームが内部一貫性ルールに違反している。 | [検証ルール](#検証ルール)を参照し、クレーム値がユーザーの承認範囲内にあることを確認してください。 |
 | オーディエンス不一致 | `audience.name` 設定が JWT の `aud` クレームと一致しない。 | Keycloak オーディエンスマッパーと `audience.name` プロパティが同じ値を使用していることを確認してください。 |
 | `typ` ヘッダーエラー | JWT `typ` ヘッダーが `at+jwt` ではない。 | Keycloak クライアントが `at+jwt` をアクセストークンヘッダータイプとして使用するように設定されていることを確認するか、開発目的で `require_at_jwt_typ` を `false` に設定してください。 |
 | 認証方法エラー | ScalarDB ユーザーが OIDC の使用を許可されていない、またはユーザーがスーパーユーザーである。 | ユーザーが `AUTH_METHOD OIDC` で作成されており、スーパーユーザーではないことを確認してください。 |
